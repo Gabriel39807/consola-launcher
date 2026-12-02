@@ -1,6 +1,7 @@
 package com.consola.launcher.settings
 
 import com.consola.launcher.LauncherConfig
+import com.consola.launcher.keys.QuickPanelChoice
 import com.consola.launcher.weather.Place
 import com.consola.launcher.widgets.Countdown
 
@@ -32,6 +33,10 @@ data class LauncherSettings(
     val countdown: Countdown? = null,
     /** La ciudad del clima. null = automática (según tu conexión a internet). */
     val weatherPlace: Place? = null,
+    /** Qué panel abre el botón Ajustes del control. Auto: el de la tele si existe, si no el de Consola. */
+    val quickPanel: QuickPanelChoice = QuickPanelChoice.Auto,
+    /** El asistente de configuración se terminó o se salteó: no se vuelve a mostrar solo. */
+    val setupDismissed: Boolean = false,
 ) {
     // Favorita y oculta a la vez no tiene sentido: marcar una cosa desmarca la otra.
     fun toggleFavorite(packageName: String): LauncherSettings =

@@ -86,6 +86,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { graph.settings.update { it.toggleHidden(packageName) } }
     }
 
+    fun cycleQuickPanel() {
+        viewModelScope.launch { graph.settings.update { it.copy(quickPanel = it.quickPanel.next()) } }
+    }
+
     fun setLayout(layout: HomeLayout) {
         viewModelScope.launch { graph.settings.update { it.copy(layout = layout) } }
     }

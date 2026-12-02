@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones con [SemVer](https://semver.org/lang/es/).
 
+## [0.8.0] - 2026-12-02
+
+### Agregado
+- **Modo sin PC:** con el servicio de accesibilidad **Consola · Inicio y control** activado, Home abre Consola y el inicio de fábrica queda tapado, en cualquier marca. No hace falta ADB.
+- **Asistente de configuración** la primera vez: cada paso (Home, música) abre la pantalla de la tele donde se activa y muestra un tilde al volver. Se reabre desde Ajustes → Sistema.
+- **Botón Ajustes del control:** Automático (el panel nativo si la tele lo tiene, si no el de Consola), Consola o Sistema.
+- README: tabla de compatibilidad (Google TV, Android TV, Fire TV, webOS, Tizen, Roku) y guía para instalar sin PC con Downloader.
+
+### Cambiado
+- `debloat.ps1` ya no conoce solo el inicio de Google: pregunta a la tele qué app gana el botón Home y la desactiva hasta que gane Consola, y anota lo que tocó para que `restore.ps1` lo deshaga. Se quitó `-IncludeSetupWraith` (se detecta solo).
+- Los atajos Guía y Notificaciones solo los atiende Consola cuando la tele no tiene su propio panel.
+
 ## [0.7.0] - 2026-10-25
 
 ### Agregado
@@ -58,6 +70,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ### Agregado
 - Launcher para Google TV con estilo de consola y fondos de video animados.
 
+[0.8.0]: https://github.com/Gabriel39807/consola-launcher/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Gabriel39807/consola-launcher/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Gabriel39807/consola-launcher/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/Gabriel39807/consola-launcher/compare/v0.5.0...v0.5.1

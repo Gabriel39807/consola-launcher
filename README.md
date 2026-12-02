@@ -21,7 +21,7 @@
 
 ## ¿Qué es?
 
-Google TV llena el inicio de recomendaciones y publicidad. **Consola** lo reemplaza por uno limpio que armás a tu gusto: cinco estilos inspirados en consolas, fondos de video que subís desde el celular, widgets, un visualizador que dibuja la música y un panel de ajustes rápidos propio. Corre en teles económicas (probado en una KTC/Challenger 4K con Android TV 14, 1,8 GB de RAM y GPU Mali-G52) y cada animación está medida en la tele.
+Google TV llena el inicio de recomendaciones y publicidad. **Consola** lo reemplaza por uno limpio que armás a tu gusto: cinco estilos inspirados en consolas, fondos de video que subís desde el celular, widgets, un visualizador que dibuja la música y un panel de ajustes rápidos propio. Funciona en **cualquier Google TV o Android TV** (Sony, TCL, Xiaomi, Hisense, Philips, KTC, Chromecast con Google TV...), se instala **sin PC** y corre en teles económicas (probado en una KTC/Challenger 4K con Android TV 14, 1,8 GB de RAM y GPU Mali-G52), con cada animación medida en la tele.
 
 ## Lo que tiene
 
@@ -36,7 +36,8 @@ Google TV llena el inicio de recomendaciones y publicidad. **Consola** lo reempl
 | 🎨 **Temas y letras** | Temas listos (Cine, Gamer, Zen, Arcade) o los tuyos, cuatro letras, reloj a medida. |
 | 📱 **Desde el celular** | Subí fondos, cambiá el nombre y la portada de cada app, el mensaje del protector, la ciudad del clima y la cuenta regresiva. |
 | 🌙 **Protector de pantalla** | Tu fondo con la hora y la canción, moviéndose para no marcar la pantalla. |
-| 🚫 **Sin publicidad** | Reemplaza el inicio de Google de forma reversible, y atiende los botones del control que dependían de él. |
+| 🚫 **Sin publicidad** | Reemplaza el inicio de fábrica de cualquier marca de forma reversible, y atiende los botones del control que dependían de él. |
+| 🧭 **Asistente** | La primera vez te guía en la tele, paso a paso, para que Home abra Consola. Sin PC. |
 
 ## Capturas
 
@@ -52,9 +53,40 @@ Google TV llena el inicio de recomendaciones y publicidad. **Consola** lo reempl
 
 <img src="docs/screenshots/phone.jpg" alt="Página del celular: fondos, apps y widgets" width="100%">
 
-## Instalación rápida
+## ¿Funciona en mi tele?
 
-> Necesitás una tele con Google TV / Android TV y una PC con [ADB](https://developer.android.com/tools/releases/platform-tools). La guía completa, paso a paso, está más abajo.
+| Tele | ¿Funciona? | Cómo |
+|---|:---:|---|
+| **Google TV** (Sony, TCL, Hisense, Philips, Xiaomi, KTC, Chromecast con Google TV, Google TV Streamer...) | ✅ | [Sin PC](#instalar-sin-pc) o [con PC](#instalar-con-pc) |
+| **Android TV** 8.0 o más nueva (sin la capa Google TV) | ✅ | Igual que Google TV |
+| **Fire TV** (Amazon) | ⚠️ | Se instala y se abre como app, pero Fire OS no deja reemplazar el inicio. No está probado. |
+| **LG webOS**, **Samsung Tizen**, **Roku** | ❌ | No corren apps de Android y no dejan cambiar el inicio. Enchufale un stick con Google TV (por HDMI) y usá Consola ahí. |
+
+> ¿Por qué webOS o Roku no? Porque Consola ES una app de Android: esas teles tienen otro sistema operativo, y ninguno deja reemplazar su pantalla de inicio (webOS solo con root; Roku solo con temas). Un stick con Google TV cuesta menos que pelearse con eso, y la tele ni se entera: la manejás con el control del stick.
+
+## Instalar sin PC
+
+Todo desde la tele, con el control:
+
+1. **Instalá Downloader** desde la Play Store de la tele (es gratis, de AFTVnews).
+2. **Dejá que instale apps:** la primera vez Android te lo pregunta (*Ajustes → Apps → Seguridad y restricciones → Fuentes desconocidas → Downloader*).
+3. En Downloader, escribí esta dirección y dale **Ir**. Baja la última versión y te ofrece instalarla:
+   ```text
+   https://github.com/Gabriel39807/consola-launcher/releases/latest/download/consola-launcher.apk
+   ```
+4. **Abrí Consola** desde tus apps. El **asistente** te guía:
+   - **Que Home abra Consola:** te lleva a *Accesibilidad*; activá **Consola · Inicio y control**. Desde ahí, Home abre Consola y el inicio de fábrica queda tapado.
+   - **Que se vea lo que suena** (opcional): te lleva al permiso de notificaciones para el widget de música.
+
+   Al volver de cada pantalla, el paso aparece con un tilde. Lo podés reabrir cuando quieras desde *Ajustes → Sistema → Asistente de configuración*.
+
+> **"Configuración restringida":** si la tele no te deja activar el servicio porque Consola vino de afuera de la Play Store, andá a *Ajustes → Apps → Consola* y buscá **Permitir configuración restringida** (en el menú de la app). Si tu tele no tiene esa opción, instalala una vez con la PC.
+
+> **Sin PC vs. con PC:** sin PC, el inicio de fábrica sigue instalado y Consola lo tapa en cuanto aparece; al prender la tele puede asomarse un instante. Con PC, el script lo desactiva (reversible) y Consola queda como el único inicio: ni un parpadeo. Las dos formas conviven.
+
+## Instalar con PC
+
+> Necesitás una PC con [ADB](https://developer.android.com/tools/releases/platform-tools). La guía completa, paso a paso, está más abajo.
 
 1. Bajá el APK de la [última versión](https://github.com/Gabriel39807/consola-launcher/releases/latest).
 2. Activá la depuración en la tele y conectate (ver [Paso 1](#paso-1-preparar-la-tele)).
@@ -62,7 +94,7 @@ Google TV llena el inicio de recomendaciones y publicidad. **Consola** lo reempl
    ```bash
    adb install consola-launcher.apk
    ```
-4. Si te gusta, hacelo tu inicio (todo reversible con [`restore.ps1`](scripts/restore.ps1)):
+4. Si te gusta, hacelo tu inicio. El script le pregunta a la tele qué app de fábrica atiende el botón Home (sea de la marca que sea) y la desactiva; todo reversible con [`restore.ps1`](scripts/restore.ps1):
    ```bash
    powershell -ExecutionPolicy Bypass -File .\scripts\debloat.ps1 -Device 192.168.1.50:5555
    ```
@@ -117,10 +149,11 @@ app/src/main/java/com/consola/launcher/
 ├── background/    → fondos animados (video + aurora) y la biblioteca de videos
 ├── dream/         → el protector de pantalla
 ├── home/          → el armazón: pestañas, los 5 estilos de Inicio y Apps
-├── keys/          → el botón Ajustes y los botones del control que atendía Google
+├── keys/          → Home y los botones del control que atendía el inicio de fábrica (cualquier marca)
 ├── quickpanel/    → el panel de ajustes rápidos (una capa sobre todo)
 ├── search/        → la pestaña Buscar (abre el Asistente de Google)
 ├── settings/      → Ajustes y todo lo que se guarda (DataStore), temas incluidos
+├── setup/         → el asistente de la primera vez (configurar la tele sin PC)
 ├── upload/        → la página del celular: servidor HTTP, QR y conversión a 1080p
 ├── weather/       → el clima (Open-Meteo)
 ├── widgets/       → música, visualizador, clima, cuenta regresiva y calendario
@@ -200,7 +233,7 @@ Si no subís ningún video, o si el video no se puede reproducir, se usa la auro
 
 > **Por qué la tele convierte los videos** (medido): un 4K VP9 como fondo deja la GPU en ~32 ms por frame y **65 %** de frames trabados con el inicio quieto. El mismo video en 1080p H.264: ~10 ms y **0 %**.
 
-## Paso 5: Sacar el inicio de Google
+## Paso 5: Sacar el inicio de fábrica
 
 Primero mirá lo que haría, sin tocar nada:
 
@@ -216,9 +249,9 @@ powershell -ExecutionPolicy Bypass -File .\debloat.ps1 -Device 192.168.1.50:5555
 
 Apretá Home: abre Consola. Y al prender la tele también arranca Consola, porque es el único inicio que queda.
 
-> **Por qué a veces hay que sacar dos cosas de Google:** Android elige el Home por *prioridad* antes que por preferencia. En muchas teles el asistente de configuración de Google (`setupwraith`, prioridad 1) le gana a cualquier launcher instalado (prioridad 0). El script lo detecta: si después de sacar el inicio de Google el Home cae en el asistente, lo desactiva también. Con `-IncludeSetupWraith` lo forzás.
+> **Cómo sabe qué desactivar, en cualquier marca:** Android elige el Home por *prioridad* antes que por preferencia, y el inicio de fábrica (el de Google, el de Sony, el de Xiaomi...) le gana a cualquier launcher instalado. En vez de tener una lista de nombres por marca, el script le PREGUNTA a la tele quién ganaría el botón Home (`cmd package resolve-activity`), desactiva a ese, y vuelve a preguntar, hasta que gane Consola. Si después del inicio aparece el asistente de configuración (`setupwraith`, en muchas Google TV), cae en la misma vuelta. Lo que desactiva queda anotado en `%LOCALAPPDATA%\ConsolaLauncher`, y `restore.ps1` lo vuelve a activar.
 
-> **El botón Ajustes del control** abría un panel que vive *dentro* del inicio de Google, y Android solo deja reemplazarlo a una app de sistema. Por eso el script activa **Consola · Botón Ajustes**, un servicio de accesibilidad que atrapa SOLO esa tecla (no lee la pantalla ni ninguna otra):
+> **El botón Ajustes del control** abría un panel que vive *dentro* del inicio de Google, y Android solo deja reemplazarlo a una app de sistema. Por eso el script activa **Consola · Inicio y control**, un servicio de accesibilidad que atrapa SOLO las teclas de abajo y Home (no lee el contenido de la pantalla: solo se fija si se abrió el inicio de fábrica, para taparlo). En las teles donde el panel nativo sigue existiendo, el botón Ajustes lo deja pasar; lo podés cambiar en *Ajustes → Sistema → Botón Ajustes del control*:
 >
 > - **Un toque:** abre los **ajustes rápidos de Consola**, un panel lateral encima de lo que estés viendo, sin pausarlo. Es una capa que queda armada y escondida desde que arranca el servicio: abrirla es solo deslizarla, por eso aparece al instante (escondida no se dibuja ni escucha nada). Tiene:
 >   - **Lo que está sonando:** OK pausa, IZQUIERDA/DERECHA cambian de canción.

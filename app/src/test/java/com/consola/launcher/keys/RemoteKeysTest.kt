@@ -31,6 +31,15 @@ class RemoteKeysTest {
     }
 
     @Test
+    fun `con el inicio de Google prendido, Guia y Notificaciones siguen siendo de la tele`() {
+        assertTrue(RemoteKeys.handles(RemoteShortcut.AllApps, systemPanelAvailable = true))
+        assertFalse(RemoteKeys.handles(RemoteShortcut.LiveTv, systemPanelAvailable = true))
+        assertFalse(RemoteKeys.handles(RemoteShortcut.QuickPanel, systemPanelAvailable = true))
+        assertTrue(RemoteKeys.handles(RemoteShortcut.LiveTv, systemPanelAvailable = false))
+        assertTrue(RemoteKeys.handles(RemoteShortcut.QuickPanel, systemPanelAvailable = false))
+    }
+
+    @Test
     fun `el boton Ajustes no es un atajo simple porque distingue toque de mantener`() {
         assertNull(RemoteKeys.shortcutFor(KeyEvent.KEYCODE_SETTINGS))
         assertNull(RemoteKeys.shortcutFor(KeyEvent.KEYCODE_FOCUS))

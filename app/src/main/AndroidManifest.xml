@@ -40,6 +40,15 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         </intent>
+        <!--
+            Modo sin PC (HomeEnvironment): qué apps se ofrecen como inicio en ESTA tele (cada marca tiene el suyo) y
+            si existe el panel de ajustes nativo.
+        -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent><action android:name="android.app.action.TOGGLE_NOTIFICATION_HANDLER_PANEL" /></intent>
         <!-- Las pantallas del panel de ajustes rápidos (QuickActions): sin esto, no sabríamos si existen. -->
         <intent><action android:name="com.android.tv.action.VIEW_INPUTS" /></intent>
         <intent><action android:name="android.settings.DISPLAY_SETTINGS" /></intent>

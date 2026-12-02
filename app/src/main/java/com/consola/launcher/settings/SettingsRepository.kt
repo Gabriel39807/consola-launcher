@@ -1,5 +1,6 @@
 package com.consola.launcher.settings
 
+import com.consola.launcher.keys.QuickPanelChoice
 import com.consola.launcher.weather.Place
 import com.consola.launcher.widgets.Countdown
 import android.content.Context
@@ -69,6 +70,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         savedThemes = prefs[SAVED_THEMES]?.let(SettingsCodec::decodeThemes).orEmpty(),
         countdown = Countdown.decode(prefs[COUNTDOWN]),
         weatherPlace = Place.decode(prefs[WEATHER_PLACE]),
+        quickPanel = SettingsCodec.decodeEnum(prefs[QUICK_PANEL], QuickPanelChoice.Auto),
+        setupDismissed = prefs[SETUP_DISMISSED] ?: false,
     )
 
     private fun write(prefs: MutablePreferences, settings: LauncherSettings) {
@@ -95,6 +98,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         prefs.remove(BG_MUSIC)
         prefs.putOrRemove(COUNTDOWN, settings.countdown?.encode())
         prefs.putOrRemove(WEATHER_PLACE, settings.weatherPlace?.encode())
+        prefs[QUICK_PANEL] = settings.quickPanel.name
+        prefs[SETUP_DISMISSED] = settings.setupDismissed
         prefs[BG_ROTATION] = settings.tuning.rotation.name
         prefs[BG_DIM] = settings.tuning.dim.name
         prefs.putOrRemove(BG_DAY, settings.tuning.dayVideo)
@@ -131,6 +136,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val WIDGET_VISUALIZER_DREAM = booleanPreferencesKey("widget_visualizer_dream")
         val COUNTDOWN = stringPreferencesKey("countdown")
         val WEATHER_PLACE = stringPreferencesKey("weather_place")
+        val QUICK_PANEL = stringPreferencesKey("quick_panel")
+        val SETUP_DISMISSED = booleanPreferencesKey("setup_dismissed")
         val BG_ROTATION = stringPreferencesKey("bg_rotation")
         val BG_DIM = stringPreferencesKey("bg_dim")
         // Solo se lee para migrar: hasta la v0.6 el fondo que late era un interruptor de Fondos.

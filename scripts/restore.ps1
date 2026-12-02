@@ -19,7 +19,10 @@ $ErrorActionPreference = 'Stop'
 
 Assert-DeviceConnected
 
-foreach ($package in @($GoogleHome, $SetupWraith, $AmbientMode)) {
+# Lo que debloat.ps1 anotó en esta tele (cualquier marca) más los de Google, por si se desactivaron a mano.
+$stateFile = Get-StateFile
+$recorded = if (Test-Path $stateFile) { @(Get-Content $stateFile | Where-Object { $_ }) } else { @() }
+foreach ($package in (@($recorded) + @($GoogleHome, $SetupWraith, $AmbientMode) | Select-Object -Unique)) {
     if (-not (Test-PackageInstalled $package)) { continue }
     if ($PSCmdlet.ShouldProcess($package, 'pm enable')) {
         Invoke-Adb shell pm enable '--user' 0 $package | Out-Null
@@ -52,5 +55,6 @@ if ($UninstallLauncher -and $PSCmdlet.ShouldProcess($LauncherPackage, 'adb unins
     Write-Host "Desinstalado: $LauncherPackage" -ForegroundColor Green
 }
 
+if (Test-Path $stateFile) { Remove-Item $stateFile }
 Invoke-Adb shell input keyevent KEYCODE_HOME | Out-Null
 Write-Host "Listo. Si la tele te pregunta qué inicio usar, elegí Google TV." -ForegroundColor Cyan

@@ -89,8 +89,8 @@
 
     <string name="dream_name">Consola</string>
     <string name="media_listener_name">Consola · Reproduciendo ahora</string>
-    <string name="settings_key_service_name">Consola · Botón Ajustes</string>
-    <string name="settings_key_service_description">Hace que el botón Ajustes del control abra los ajustes rápidos (un toque) o los completos (mantenerlo). Solo mira esa tecla: no lee la pantalla ni lo que escribís.</string>
+    <string name="settings_key_service_name">Consola · Inicio y control</string>
+    <string name="settings_key_service_description">Hace que el botón Home abra Consola (sin necesitar una PC) y que el botón Ajustes abra los ajustes rápidos. Solo mira esas teclas y qué pantalla de inicio se abre: no lee la pantalla ni lo que escribís.</string>
 
     <!-- Widgets de información -->
     <string name="weather_loading">Buscando el clima…</string>
@@ -136,6 +136,28 @@
     <string name="player_auto">Automático</string>
     <string name="player_spotify">Spotify</string>
     <string name="player_youtube_music">YouTube Music</string>
+
+    <!-- Asistente de configuración (sin PC) -->
+    <string name="setup_title">Hagamos de Consola tu inicio</string>
+    <string name="setup_subtitle">Sin PC: activá esto en los ajustes de tu tele y listo. Cada botón te lleva a la pantalla justa.</string>
+    <string name="setup_home_title">Que el botón Home abra Consola</string>
+    <string name="setup_home_desc">En Accesibilidad, entrá a "Consola · Inicio y control" y activalo. Si aparece gris: Apps → Consola → Permitir configuración restringida</string>
+    <string name="setup_home_done">Listo: el botón Home ya abre Consola</string>
+    <string name="setup_music_title">Ver qué está sonando</string>
+    <string name="setup_music_desc">Dale acceso a notificaciones a Consola (no lee ninguna): así el widget muestra Spotify o YouTube Music</string>
+    <string name="setup_music_done">Listo: el widget de música ya funciona</string>
+    <string name="setup_music_unavailable">Esta tele no tiene la pantalla para darlo: se puede con la PC (debloat.ps1)</string>
+    <string name="setup_pc_title">Opcional, con una PC</string>
+    <string name="setup_pc_desc">Quitar del todo el inicio de fábrica (sin que se asome al prender) y elegir el protector de pantalla. Ver el README</string>
+    <string name="setup_finish">Empezar</string>
+    <string name="setup_later">Ahora no</string>
+    <string name="setup_open">Asistente de configuración</string>
+    <string name="setup_open_desc">Volvé a ver qué falta activar en esta tele</string>
+    <string name="quick_panel_choice">Botón Ajustes del control</string>
+    <string name="quick_panel_choice_desc">Qué panel abre un toque. Automático: el de la tele si existe, si no el de Consola</string>
+    <string name="quick_panel_auto">Automático</string>
+    <string name="quick_panel_consola">El de Consola</string>
+    <string name="quick_panel_system">El de la tele</string>
 
     <!-- Panel de ajustes rápidos -->
     <string name="live_tv">la TV en vivo</string>

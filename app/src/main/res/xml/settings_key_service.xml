@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Solo pedimos filtrar teclas. Ningún tipo de evento de pantalla y limitado a nuestro paquete:
-    el servicio no ve lo que hay en la tele.
+    Teclas del control y, para tapar el inicio de fábrica en el modo sin PC, solo el aviso de "se abrió una pantalla"
+    (con su nombre). Sin leer el contenido de nada. Al conectarse, el servicio limita esos avisos a las apps de inicio
+    de esta tele (HomeEnvironment): no ve las demás.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeAnnouncement"
+    android:accessibilityEventTypes="typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagRequestFilterKeyEvents"
     android:canRequestFilterKeyEvents="true"

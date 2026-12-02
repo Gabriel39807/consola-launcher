@@ -39,6 +39,21 @@ function Set-SecureList([string] $Key, [string[]] $Items) {
     }
 }
 
+# Qué app gana HOY el botón Home (la que Android abriría). Cada marca tiene su inicio: no hace falta conocerlo.
+function Get-HomeWinner {
+    $resolved = @(Invoke-Adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME)
+    $component = ($resolved | Where-Object { $_ -match '/' } | Select-Object -Last 1)
+    if (-not $component) { return $null }
+    return ($component -split '/')[0].Trim()
+}
+
+# Lo que desactivó debloat.ps1 en cada tele, para que restore.ps1 lo vuelva a activar aunque sea de otra marca.
+function Get-StateFile {
+    $folder = Join-Path $env:LOCALAPPDATA 'ConsolaLauncher'
+    New-Item -ItemType Directory -Force -Path $folder | Out-Null
+    return Join-Path $folder ("disabled-" + ($Device -replace '[^\w.-]', '_') + ".txt")
+}
+
 function Test-PackageInstalled([string] $Package) {
     $packages = Invoke-Adb shell pm list packages $Package
     return @($packages) -contains "package:$Package"

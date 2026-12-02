@@ -1,23 +1,23 @@
 ﻿<#
 .SYNOPSIS
-    Desactiva el inicio de Google TV y deja Consola como launcher por defecto.
+    Deja Consola como el inicio de la tele, en cualquier Google TV / Android TV (Google, Sony, TCL, Xiaomi...).
 
 .DESCRIPTION
-    Usa "pm disable-user", que es REVERSIBLE: no borra nada (ver restore.ps1).
-    Probá primero con -WhatIf para ver qué haría sin tocar la tele.
+    Pregunta a la tele qué app gana el botón Home y la desactiva, hasta que gane Consola. No hace falta saber
+    cómo se llama el inicio de cada marca. Usa "pm disable-user", que es REVERSIBLE: no borra nada, y anota lo
+    que desactivó para que restore.ps1 lo vuelva a activar. Probá primero con -WhatIf.
+
+    ¿Sin PC? No hace falta este script: Consola también funciona como inicio con el asistente de la tele
+    (Ajustes → Sistema → Asistente de configuración). La PC sirve para que el inicio de fábrica no se asome nunca.
 
 .EXAMPLE
     .\debloat.ps1 -Device 192.168.1.50:5555 -WhatIf
     .\debloat.ps1 -Device 192.168.1.50:5555
-    .\debloat.ps1 -Device 192.168.1.50:5555 -IncludeSetupWraith
     .\debloat.ps1 -Device 192.168.1.50:5555 -KeepGoogleScreensaver
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Mandatory)] [string] $Device,
-
-    # Ya no hace falta: el script lo detecta solo. Queda para forzarlo.
-    [switch] $IncludeSetupWraith,
 
     # Desactiva el protector de pantalla de Google (el que muestra recomendaciones).
     [switch] $IncludeAmbientMode,
@@ -33,33 +33,30 @@ Assert-DeviceConnected
 
 # Si desactivás el home de Google SIN tener otro instalado, la tele no tiene a dónde volver: pantalla negra.
 if (-not (Test-PackageInstalled $LauncherPackage)) {
-    throw "Consola no está instalado en la tele. Instalalo desde Android Studio ANTES de correr esto."
+    throw "Consola no está instalado en la tele. Instalalo primero: adb install consola-launcher.apk"
 }
 
-$targets = @($GoogleHome)
-if ($IncludeSetupWraith) { $targets += $SetupWraith }
-if ($IncludeAmbientMode) { $targets += $AmbientMode }
-
-foreach ($package in $targets) {
-    if (-not (Test-PackageInstalled $package)) {
-        Write-Warning "$package no existe en esta tele, lo salteo."
-        continue
+# Android elige el Home por PRIORIDAD antes que por preferencia: el inicio de fábrica (y a veces el asistente de
+# configuración) le gana a Consola aunque se lo marque como preferido. Desactivamos al que gane, de a uno, hasta que
+# gane Consola. Así funciona en cualquier marca, sin una lista de nombres.
+$stateFile = Get-StateFile
+for ($round = 1; $round -le 5; $round++) {
+    $winner = Get-HomeWinner
+    if (-not $winner -or $winner -eq $LauncherPackage) { break }
+    if ($winner -eq 'com.android.tv.settings') {
+        Write-Warning "El Home cae en el respaldo de Ajustes: no lo toco. Probá apretar Home y elegir Consola."
+        break
     }
-    if ($PSCmdlet.ShouldProcess($package, 'pm disable-user')) {
-        Invoke-Adb shell pm disable-user '--user' 0 $package | Out-Null
-        Write-Host "Desactivado: $package" -ForegroundColor Green
-    }
+    if (-not $PSCmdlet.ShouldProcess($winner, 'pm disable-user (le gana el botón Home a Consola)')) { break }
+    Invoke-Adb shell pm disable-user '--user' 0 $winner | Out-Null
+    Add-Content -Path $stateFile -Value $winner
+    Write-Host "Desactivado: $winner (le ganaba el botón Home a Consola)" -ForegroundColor Green
 }
 
-# Android elige el Home por PRIORIDAD antes que por preferencia: el asistente de configuración de Google
-# (prioridad 1) le gana a Consola (0) aunque se lo marque como preferido. Si después de sacar el inicio de
-# Google el Home cae ahí, lo desactivamos también, sin que haya que adivinar el parámetro.
-if (-not $IncludeSetupWraith -and -not $WhatIfPreference) {
-    $resolved = Invoke-Adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
-    if ((@($resolved) -join "`n") -match [regex]::Escape($SetupWraith)) {
-        Invoke-Adb shell pm disable-user '--user' 0 $SetupWraith | Out-Null
-        Write-Host "Desactivado: $SetupWraith (el Home caía en el asistente de configuración)" -ForegroundColor Green
-    }
+if ($IncludeAmbientMode -and (Test-PackageInstalled $AmbientMode) -and $PSCmdlet.ShouldProcess($AmbientMode, 'pm disable-user')) {
+    Invoke-Adb shell pm disable-user '--user' 0 $AmbientMode | Out-Null
+    Add-Content -Path $stateFile -Value $AmbientMode
+    Write-Host "Desactivado: $AmbientMode" -ForegroundColor Green
 }
 
 # Google TV no tiene pantalla para elegir el protector. Con este permiso, Consola lo cambia desde
@@ -73,15 +70,15 @@ if ($PSCmdlet.ShouldProcess($MediaListenerComponent, 'cmd notification allow_lis
     Invoke-Adb shell cmd notification allow_listener $MediaListenerComponent | Out-Null
     Write-Host "Widget de música: habilitado" -ForegroundColor Green
 }
-# El botón Ajustes del control abría un panel que vive dentro del inicio de Google. Sin él, no hacía nada:
-# este servicio de Consola lo atrapa y abre los ajustes de la tele.
+# El servicio del control: el botón Ajustes (el panel nativo vive dentro del inicio de fábrica, que acabamos de
+# apagar) y los botones que solo atendía ese inicio.
 if ($PSCmdlet.ShouldProcess($SettingsKeyComponent, 'activar servicio de accesibilidad')) {
     $services = Get-SecureList 'enabled_accessibility_services'
     if ($services -notcontains $SettingsKeyComponent) {
         Set-SecureList 'enabled_accessibility_services' ($services + $SettingsKeyComponent)
     }
     Invoke-Adb shell settings put secure accessibility_enabled 1 | Out-Null
-    Write-Host "Botón Ajustes del control: habilitado" -ForegroundColor Green
+    Write-Host "Botones del control: habilitados" -ForegroundColor Green
 }
 if (-not $KeepGoogleScreensaver -and $PSCmdlet.ShouldProcess($DreamComponent, 'protector de pantalla')) {
     Invoke-Adb shell settings put secure screensaver_components $DreamComponent | Out-Null

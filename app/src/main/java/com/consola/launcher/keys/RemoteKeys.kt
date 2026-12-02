@@ -19,6 +19,15 @@ object RemoteKeys {
     )
 
     fun shortcutFor(keyCode: Int): RemoteShortcut? = SHORTCUTS[keyCode]
+
+    /**
+     * ¿Lo atiende Consola? "Todas las apps" siempre (mejor la pestaña Apps de Consola que la de Google). Guía y
+     * Notificaciones solo si el inicio de Google está apagado: prendido (modo sin PC), siguen andando como de fábrica.
+     */
+    fun handles(shortcut: RemoteShortcut, systemPanelAvailable: Boolean): Boolean = when (shortcut) {
+        RemoteShortcut.AllApps -> true
+        RemoteShortcut.LiveTv, RemoteShortcut.QuickPanel -> !systemPanelAvailable
+    }
 }
 
 /** Qué hace Consola con un botón huérfano. Se ejecuta al soltarlo. */

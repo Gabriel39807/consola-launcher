@@ -127,7 +127,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
                     onToggleFavorite = viewModel::toggleFavorite,
                     onToggleHidden = viewModel::toggleHidden,
                 )
-                SettingsSection.System -> SystemPanel()
+                SettingsSection.System -> SystemPanel(quickPanel = state.settings.quickPanel, onCycleQuickPanel = viewModel::cycleQuickPanel)
             }
         }
     }
